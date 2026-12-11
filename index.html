@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3b2316">
+<title>Hair treatment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#22160f;--mute:#6e5d52;--line:#eadfd6;--panel:#faf5f1;--brown:#3b2316;--or:#f07a1a;--gr:#2d8048;--red:#c8371e;--bl:#2369b8;--sc:#9a5a26}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,Segoe UI,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{background:var(--brown);color:#fff;padding:20px 0 18px}
+h1{margin:0;font-size:clamp(32px,7vw,44px);line-height:1.05;letter-spacing:-.02em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.stat{background:#ffffff14;border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat span{font-size:14px;color:#e6d3c5}
+h2{font-size:24px;margin:28px 0 8px;line-height:1.15}
+h3{font-size:18px;margin:0 0 6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.alert{border-radius:12px;padding:12px 14px;margin:14px 0;font-weight:600}
+.alert.red{background:#fde8e4;border:1px solid #f0b4a8;color:#8a2412}
+.alert.or{background:#fff1e4;border:1px solid #f5c79f;color:#7a3b06}
+.alert.gr{background:#e6f4ea;border:1px solid #a9d8b6;color:#1d5a31}
+.alert ul{margin:6px 0 0;padding-left:20px;font-weight:400}
+button,.btn{font:inherit;font-size:16px;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid #c9b3a3;background:#fff;color:var(--ink);padding:8px 14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.main,button.main{background:var(--or);border-color:var(--or);color:#fff;font-weight:600}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+input[type=date],input[type=email],textarea{font:inherit;font-size:16px;padding:8px 10px;border:1px solid #c9b3a3;border-radius:10px;min-height:44px;width:100%;max-width:320px;background:#fff;color:var(--ink)}
+textarea{max-width:100%;min-height:90px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:8px 0}
+.dbtn{flex-direction:column;padding:6px 2px;gap:0;line-height:1.2;position:relative}
+.dbtn small{font-size:13px;color:var(--mute)}
+.dbtn.on{background:var(--or);border-color:var(--or);color:#fff}.dbtn.on small{color:#fff}
+.dbtn.ok{box-shadow:inset 0 -5px 0 var(--gr)}.dbtn.miss{box-shadow:inset 0 -5px 0 var(--red)}
+.hair{background:#fff4ea;border-left:5px solid var(--or);padding:10px 14px;border-radius:8px;margin:10px 0}
+table{width:100%;border-collapse:collapse}
+td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.c{width:34px}td.t{width:4.2em;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--gr);margin:0}
+tr.done td:last-child{color:#999;text-decoration:line-through}
+.tag{font-size:13px;padding:1px 8px;border-radius:10px;color:#fff;margin-right:4px;font-weight:600;white-space:nowrap}
+.f{background:var(--gr)}.s{background:var(--or)}.h{background:var(--sc)}.d{background:var(--bl)}.p{background:#777}
+.must{font-size:13px;color:var(--red);font-weight:700;margin-left:4px}
+td small{color:var(--mute);display:block;font-size:14px}
+.water{display:flex;flex-wrap:wrap;gap:6px}
+.gl{width:32px;height:42px;min-height:42px;padding:0;border:2px solid var(--bl);border-radius:4px 4px 9px 9px}
+.gl.on{background:linear-gradient(#fff 20%,#9cc6f2 20%)}
+.month{margin:10px 0}
+.month b{display:block;font-size:15px;margin-bottom:4px}
+.cells{display:flex;flex-wrap:wrap;gap:4px}
+.cell{width:34px;height:34px;min-height:34px;padding:0;font-size:13px;border-radius:7px;border:1px solid var(--line);background:#fff}
+.cell.ok{background:var(--gr);color:#fff;border-color:var(--gr)}
+.cell.part{background:#f7c08a;border-color:#f7c08a}
+.cell.miss{background:var(--red);color:#fff;border-color:var(--red)}
+.cell.sess{outline:3px solid var(--brown);outline-offset:-3px}
+.cell.today{font-weight:800;box-shadow:0 0 0 2px var(--or)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+ul{padding-left:20px;margin:6px 0}
+.note{font-size:14px;color:var(--mute)}
+footer{padding:24px 0 40px}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.week{gap:4px}.dbtn{font-size:14px}td.t{width:3.6em}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Hair treatment</h1>
+  <div id="headLine" style="color:#e6d3c5;margin-top:4px">Daily routine and 6-month tracker</div>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<main class="wrap">
+  <div id="setup" class="card" hidden>
+    <h3>Set up once</h3>
+    <p style="margin:0 0 8px">Enter the date of the first clinic session. The tracker plans 6 months from it, with a clinic session every 20 days.</p>
+    <div class="row"><input type="date" id="startIn" aria-label="First session date"><button class="main" id="startSave">Start tracking</button></div>
+  </div>
+
+  <div id="alerts"></div>
+
+  <h2 id="dayTitle">Today</h2>
+  <div class="row"><button id="prev" aria-label="Previous week">‹ Prev</button><button id="todayBtn">Today</button><button id="next" aria-label="Next week">Next ›</button></div>
+  <div class="week" id="week"></div>
+  <div class="hair" id="hair"></div>
+  <table id="list"></table>
+  <div class="card">
+    <h3>Water: <span id="wN">0</span> of 12 glasses (3 L)</h3>
+    <div class="water" id="water"></div>
+  </div>
+
+  <h2>6-month progress</h2>
+  <div class="legend">
+    <span><i style="background:var(--gr)"></i>All must-do items done</span>
+    <span><i style="background:#f7c08a"></i>Some done</span>
+    <span><i style="background:var(--red)"></i>Missed</span>
+    <span><i style="outline:3px solid var(--brown);outline-offset:-3px;background:#fff"></i>Clinic session</span>
+  </div>
+  <div id="cal"></div>
+
+  <h2>Quick access</h2>
+  <div class="card">
+    <h3>Never miss: phone reminders</h3>
+    <p class="note" style="margin:0 0 8px">Tap each button once. Google Calendar opens with a repeating reminder until the end of the 6 months; press Save.</p>
+    <div class="row" id="gcal"></div>
+    <p class="note">iPhone or other calendar app: <button id="ics">Download all reminders (.ics)</button></p>
+  </div>
+  <div class="card">
+    <h3>Email</h3>
+    <div class="row" style="margin-bottom:8px"><input type="email" id="mailTo" placeholder="Send to (optional)" aria-label="Email address"></div>
+    <div class="row"><button class="main" id="mailReport">Email progress report</button><button id="mailLink">Email this tracker link</button></div>
+    <p class="note">Opens your mail app with the message ready. Nothing is sent until you press Send there.</p>
+  </div>
+  <div class="card">
+    <h3>Put it on the home screen</h3>
+    <ul>
+      <li>Android (Chrome): ⋮ menu → <b>Add to Home screen</b>.</li>
+      <li>iPhone (Safari): Share → <b>Add to Home Screen</b>.</li>
+    </ul>
+    <p class="note">Ticks are saved on this phone, in this browser. Always open the tracker from the same link or icon.</p>
+  </div>
+  <details class="card">
+    <summary><b>Backup, restore and settings</b></summary>
+    <p>Copy the backup code now and then and keep it in your notes or email. Paste it back to restore your ticks on a new phone.</p>
+    <div class="row"><button id="bkCopy">Copy backup code</button><button id="bkLoad">Restore from code below</button></div>
+    <textarea id="bk" aria-label="Backup code" placeholder="Paste a backup code here to restore"></textarea>
+    <p id="bkMsg" class="note"></p>
+    <p>First session date: <input type="date" id="startEdit" aria-label="Change first session date"></p>
+  </details>
+
+  <h2>Diet rules</h2>
+  <div class="grid2">
+    <div class="card"><h3>Do</h3><ul>
+      <li>Green tea 2–3 times a day, no milk or sugar</li>
+      <li>Protein in every meal: egg, curd, dal, soya, chicken, fish</li>
+      <li>Sprouted moong, kabuli chana, mushrooms, salads</li>
+      <li>Spinach, French beans, red cabbage</li>
+      <li>Citrus: orange, musambi, kiwi</li>
+      <li>5 soaked almonds, walnuts, 15 raisins, 5 dates</li>
+      <li>Milk and curd, about 400 ml a day</li>
+      <li>Tender coconut 3 times a week</li>
+      <li>12–15 glasses of water</li>
+    </ul></div>
+    <div class="card"><h3>Don't</h3><ul>
+      <li>Urad dal, maida, refined carbs</li>
+      <li>Oily and fried food, ghee, butter (2–3 tsp oil a day)</li>
+      <li>Red meat more than once in 1–2 weeks</li>
+      <li>Smoking, alcohol, tobacco</li>
+      <li>Junk food</li>
+      <li>Stress</li>
+    </ul></div>
+  </div>
+</main>
+<footer class="wrap note">Kit rule: after every clinic session, plain water wash for 3 days; the kit starts again on day 4. Lotion: shake well, 4–5 drops on the scalp, massage, leave on. If dandruff is present, use the anti-dandruff product once a week. Where the doctor's advice differs, follow the doctor.</footer>
+
+<script>
+{
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const FULL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const $=id=>document.getElementById(id);
+const K=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const P=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const diff=(a,b)=>Math.round((a-b)/864e5);
+const fmt=d=>d.getDate()+' '+MON[d.getMonth()];
+const get=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+const today=new Date();today.setHours(0,0,0,0);
+let set=get('ht:set',{start:'',mail:''});
+const qs=new URLSearchParams(location.search).get('start');
+if(!set.start&&P(qs)){set.start=qs;put('ht:set',set)}
+let sel=today;
+
+const start=()=>P(set.start);
+const endDate=()=>{const s=start();return s?new Date(s.getFullYear(),s.getMonth()+6,s.getDate()):null};
+const sessions=()=>{const s=start(),e=endDate(),L=[];if(!s)return L;for(let d=s;d<=e;d=add(d,20))L.push(d);return L};
+
+function hair(d){
+  const s=start();
+  if(!s||d<s)return{mode:'kit',c:((d.getDay()+6)%7)+1,pre:!!s};
+  const n=diff(d,s)%20;
+  if(n===0)return{mode:'session'};
+  if(n<=3)return{mode:'plain',n};
+  return{mode:'kit',c:((n-4)%7)+1};
+}
+
+const MIX='5 almonds, 2 walnuts, 3 dates, 15 black raisins, 2 figs, 1 prune, pumpkin, watermelon and sunflower seeds (soaked overnight)';
+const CITRUS=['','Orange','Kiwi (halve, scoop with a spoon)','Musambi, peeled','Kiwi','Orange'];
+const SNACK=['Sprouts chaat with cucumber and lemon + papaya','1 cup sprouts + banana','1 cup sprouts + guava','1 cup sprouts + banana','1 cup roasted groundnuts + apple','1 cup roasted chana dal + grapes','Red rice flakes (red poha) with veg + pomegranate'];
+
+function plan(d){
+  const w=d.getDay(),we=w===0||w===6,h=hair(d),L=[];
+  const a=(t,c,id,what,note,must)=>L.push({t,c,id,what,note:note||'',must:!!must});
+  a(we?'8:00':'6:45','d','flax','Flax powder (2 tsp) in warm water','Empty stomach');
+  if(h.mode==='session')a('—','h','sess','Clinic session today','No lotion today. Follow the clinic\'s advice.',true);
+  else if(h.mode==='plain')a(we?'8:30':'7:00','h','plain','Plain water wash only, no shampoo, no lotion','Day '+h.n+' of 3 after the session',true);
+  else if(h.c%2){
+    a(we?'8:30':'7:00','h','wash','Wash hair with Invacare shampoo','Kit day '+h.c,true);
+    a(we?'9:00':'7:20','h','dlot','Day care lotion: 4–5 drops, massage, leave on','On a towel-dried scalp',true);
+  }
+  if(w===6)a('9:15','f','bf','Ragi dosa + 200 ml milk + soaked mix',MIX);
+  else if(w===0)a('9:15','f','bf','Wheat dosa or rava upma + 200 ml milk + soaked mix',MIX);
+  else a('7:40','f','bf','Oats with 200 ml milk + soaked mix + ½ apple, ½ guava',MIX);
+  a(we?'9:45':'8:00','s','cap','Morning capsule','After breakfast',true);
+  if(w===6)a('11:00','f','mid','Fresh musambi or orange juice');
+  else if(w===0)a('11:00','f','mid','Pineapple, cut fresh');
+  else a('10:30','f','mid','Citrus: '+CITRUS[w]);
+  a(we?'11:30':'11:00','d','gt1','Green tea','No milk, no sugar');
+  if(w===3)a('12:45','s','d3','Vitamin D3 liquid','Weekly, before lunch',true);
+  if(w===6)a('13:30','f','lunch','Cook: chicken 200 g (skinless) + spinach dal + 2 chapati + 1 cup curd','2–3 tsp oil for the whole day');
+  else if(w===0)a('13:30','f','lunch','Cook: fish 200 g + beans or red cabbage fry + rice + 1 cup curd');
+  else a('13:00','f','lunch','PG lunch + 1 cup curd + 1 boiled egg','More dal, less rice. Add cucumber.');
+  a(we?'14:00':'13:30','s','b12','Vitamin B12 tablet','After lunch',true);
+  if(w===2||w===4||w===6)a('16:00','d','coco','Tender coconut water','Tue, Thu, Sat');
+  a(we?'16:30':'15:30','d','gt2','Green tea','No milk, no sugar');
+  a('17:30','f','eve',SNACK[w]);
+  if(w===6)a('18:30','p','shop','Weekly shopping','Fruits, curd, eggs, milk, oats, roasted chana, moong, green tea');
+  if(w===6)a('20:00','f','din','Soya chunk curry or mushroom + 2 chapati');
+  else if(w===0)a('20:00','f','din','Chapati + dal + mushroom or spinach');
+  else a('20:00','f','din','PG dinner: choose chapati over rice','Add egg, paneer or soya if available');
+  a('20:30','s','vital','Hair Vital softgel','With dinner',true);
+  a('21:15','f','milk','200 ml milk + 1 fruit');
+  if(w===6)a('21:30','p','moong','Soak 1 cup green moong','Sprouts ready Sunday evening, use till Wednesday');
+  if(h.mode==='kit'&&h.c%2===0)a('22:00','h','nlot','Night care lotion: 4–5 drops, massage, leave on','Kit day '+h.c,true);
+  a('22:15','p','soak','Soak tomorrow\'s dry fruits and seeds');
+  return{L,h,we};
+}
+
+function status(d){
+  const {L}=plan(d),c=get('ht:'+K(d),{});
+  const must=L.filter(i=>i.must),md=must.filter(i=>c[i.id]).length,all=L.filter(i=>c[i.id]).length;
+  if(md===must.length&&must.length)return{s:'ok',must,c,all,n:L.length};
+  if(all>0)return{s:'part',must,c,all,n:L.length};
+  return{s:'miss',must,c,all,n:L.length};
+}
+
+function stats(){
+  const s=start();
+  if(!s)return null;
+  const e=endDate(),total=diff(e,s);
+  let ok=0,part=0,miss=0,streak=0,best=0,run=0;
+  const last=today<e?add(today,-1):e;
+  for(let d=s;d<=last;d=add(d,1)){
+    const st=status(d).s;
+    if(st==='ok'){ok++;run++;best=Math.max(best,run)}else{run=0;st==='part'?part++:miss++}
+  }
+  if(status(today).s==='ok'&&today>=s)streak=run+1;else streak=run;
+  const next=sessions().find(x=>x>today);
+  return{dayNo:Math.min(diff(today,s)+1,total),total,ok,part,miss,streak,best:Math.max(best,streak),next};
+}
+
+function drawHead(){
+  const st=stats();
+  $('setup').hidden=!!set.start;
+  if(!st){$('stats').innerHTML='';$('headLine').textContent='Set the first session date below to start the 6-month tracker';return}
+  $('headLine').textContent='Started '+fmt(start())+' '+start().getFullYear()+' · ends '+fmt(endDate())+' '+endDate().getFullYear();
+  const box=(b,s)=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`;
+  $('stats').innerHTML=(today<start()?box(diff(start(),today),'days to start'):box(st.dayNo+' / '+st.total,'treatment day'))+
+    box(st.next?diff(st.next,today)+' days':'done',st.next?'to next session ('+fmt(st.next)+')':'all sessions')+
+    box(st.streak,'day streak')+box(st.ok,'complete days')+box(st.miss+st.part,'days with misses');
+}
+
+function drawAlerts(){
+  const out=[];const h=hair(today);
+  if(h.mode==='session')out.push('<div class="alert or">Clinic session today. No lotion today.</div>');
+  else if(h.mode==='plain')out.push('<div class="alert or">Plain water wash only today (day '+h.n+' of 3 after the session).</div>');
+  const st=stats();
+  if(st&&st.next&&diff(st.next,today)<=2)out.push('<div class="alert or">Clinic session in '+diff(st.next,today)+' day(s), on '+FULL[st.next.getDay()]+' '+fmt(st.next)+'.</div>');
+  const y=add(today,-1);
+  if(start()&&y>=start()){
+    const ys=status(y),left=ys.must.filter(i=>!ys.c[i.id]);
+    if(left.length)out.push('<div class="alert red">Yesterday these were not ticked:<ul>'+left.map(i=>'<li>'+i.what+'</li>').join('')+'</ul>If you did them, open yesterday and tick them.</div>');
+    else out.push('<div class="alert gr">Yesterday: all must-do items done. Keep going.</div>');
+  }
+  $('alerts').innerHTML=out.join('');
+}
+
+function drawDay(){
+  const mon=add(sel,-((sel.getDay()+6)%7));
+  $('week').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=add(mon,i),st=d<today?status(d).s:'';
+    return `<button class="dbtn${K(d)===K(sel)?' on':''}${st==='ok'?' ok':st==='miss'||st==='part'?' miss':''}" data-d="${K(d)}">${DN[d.getDay()]}<small>${fmt(d)}${K(d)===K(today)?' •':''}</small></button>`}).join('');
+  const {L,h,we}=plan(sel),c=get('ht:'+K(sel),{});
+  $('dayTitle').textContent=(K(sel)===K(today)?'Today, ':'')+FULL[sel.getDay()]+' '+fmt(sel)+(we?' · cooking day':' · easy food day');
+  $('hair').innerHTML='<b>Hair today:</b> '+(h.mode==='session'?'clinic session, no lotion.':h.mode==='plain'?'plain water wash only (day '+h.n+' of 3).':h.c%2?'Invacare shampoo in the morning, then <b>day care lotion</b>.':'no wash. <b>Night care lotion</b> before bed.');
+  const LB={f:'Food',s:'Tablet',h:'Hair',d:'Drink',p:'Prep'};
+  $('list').innerHTML=L.map(i=>`<tr class="${c[i.id]?'done':''}"><td class="c"><input type="checkbox" data-id="${i.id}" aria-label="${i.what}"${c[i.id]?' checked':''}></td><td class="t">${i.t}</td><td><span class="tag ${i.c}">${LB[i.c]}</span>${i.what}${i.must?'<span class="must">Must</span>':''}${i.note?'<small>'+i.note+'</small>':''}</td></tr>`).join('');
+  const wn=get('htw:'+K(sel),0);$('wN').textContent=wn;
+  $('water').innerHTML=Array.from({length:12},(_,i)=>`<button class="gl${i<wn?' on':''}" data-g="${i+1}" aria-label="Glass ${i+1}"></button>`).join('');
+}
+
+function drawCal(){
+  const s=start();
+  if(!s){$('cal').innerHTML='<p class="note">Appears after setup.</p>';return}
+  const e=endDate(),ss=new Set(sessions().map(K));let html='',cur='';
+  for(let d=s;d<=e;d=add(d,1)){
+    const m=MON[d.getMonth()]+' '+d.getFullYear();
+    if(m!==cur){if(cur)html+='</div></div>';html+=`<div class="month"><b>${m}</b><div class="cells">`;cur=m}
+    const st=d<today?status(d).s:K(d)===K(today)?(status(d).s==='ok'?'ok':''):'';
+    html+=`<button class="cell ${st}${ss.has(K(d))?' sess':''}${K(d)===K(today)?' today':''}" data-d="${K(d)}" aria-label="${fmt(d)}">${d.getDate()}</button>`;
+  }
+  $('cal').innerHTML=html+'</div></div>';
+}
+
+/* reminders */
+const URL0=()=>location.origin+location.pathname+(set.start?'?start='+set.start:'');
+const REM=[
+  {t:'Hair: morning routine',h:'0645',rr:'FREQ=DAILY',d:'Flax water, shampoo + day lotion if it is a wash day. Tick in the tracker.'},
+  {t:'Morning capsule',h:'0800',rr:'FREQ=DAILY',d:'1 capsule after breakfast.'},
+  {t:'Vitamin B12',h:'1330',rr:'FREQ=DAILY',d:'1 tablet after lunch.'},
+  {t:'Vitamin D3 (weekly)',h:'1245',rr:'FREQ=WEEKLY;BYDAY=WE',d:'D3 liquid before lunch.'},
+  {t:'Hair Vital softgel',h:'2030',rr:'FREQ=DAILY',d:'1 softgel with dinner.'},
+  {t:'Hair: night lotion + tick today',h:'2200',rr:'FREQ=DAILY',d:'Night care lotion if it is a non-wash day. Tick everything in the tracker.'},
+  {t:'Clinic session',h:'1000',rr:'FREQ=DAILY;INTERVAL=20',d:'Hair treatment session. Plain water wash for the next 3 days.',sess:true}
+];
+const ymd=d=>K(d).replace(/-/g,'');
+function remStart(r){const s=start()||today;if(r.sess)return s;let d=s<today?today:s;if(r.rr.includes('WE'))while(d.getDay()!==3)d=add(d,1);return d}
+function until(){return ymd(endDate()||add(today,183))}
+const stamp=d=>ymd(d)+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00';
+function gcalUrl(r){
+  const s=remStart(r),a=new Date(s.getFullYear(),s.getMonth(),s.getDate(),+r.h.slice(0,2),+r.h.slice(2)),b=new Date(a.getTime()+(r.sess?60:10)*6e4);
+  const p=new URLSearchParams({action:'TEMPLATE',text:r.t,dates:stamp(a)+'/'+stamp(b),ctz:'Asia/Kolkata',details:r.d+'\n'+URL0(),recur:'RRULE:'+r.rr+';UNTIL='+until()});
+  return 'https://calendar.google.com/calendar/render?'+p.toString();
+}
+function drawRem(){$('gcal').innerHTML=REM.map(r=>`<a class="btn" target="_blank" rel="noopener" href="${gcalUrl(r)}">+ ${r.t}</a>`).join('')}
+$('ics').addEventListener('click',()=>{
+  const now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const ev=REM.map((r,i)=>['BEGIN:VEVENT','UID:ht-'+i+'-'+set.start+'@hair-treatment','DTSTAMP:'+now,'DTSTART:'+ymd(remStart(r))+'T'+r.h+'00','DURATION:PT'+(r.sess?'60':'10')+'M','RRULE:'+r.rr+';UNTIL='+until(),'SUMMARY:'+r.t,'DESCRIPTION:'+r.d+' '+URL0(),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+r.t,'TRIGGER:'+(r.sess?'-P1D':'-PT0M'),'END:VALARM','END:VEVENT'].join('\r\n'));
+  const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//hair-treatment//EN',...ev,'END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='hair-treatment-reminders.ics';document.body.appendChild(a);a.click();a.remove();
+});
+
+/* email */
+function mail(sub,body){location.href='mailto:'+encodeURIComponent($('mailTo').value.trim())+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)}
+$('mailTo').value=set.mail||'';
+$('mailTo').addEventListener('change',()=>{set.mail=$('mailTo').value.trim();put('ht:set',set)});
+$('mailReport').addEventListener('click',()=>{
+  const st=stats();if(!st){mail('Hair treatment progress','Tracking not started yet.');return}
+  const lines=[],y=today;
+  for(let i=7;i>=1;i--){const d=add(y,-i);if(d<start())continue;const s=status(d),left=s.must.filter(x=>!s.c[x.id]).map(x=>x.what);lines.push(DN[d.getDay()]+' '+fmt(d)+': '+(left.length?'missed '+left.join(', '):'all done')+' ('+s.all+'/'+s.n+' items)')}
+  mail('Hair treatment progress, day '+st.dayNo+' of '+st.total,
+    'Treatment day: '+st.dayNo+' of '+st.total+'\nComplete days: '+st.ok+'\nDays with misses: '+(st.part+st.miss)+'\nCurrent streak: '+st.streak+' days (best '+st.best+')\nNext clinic session: '+(st.next?FULL[st.next.getDay()]+' '+fmt(st.next):'none left')+'\n\nLast 7 days:\n'+lines.join('\n')+'\n\nTracker: '+URL0());
+});
+$('mailLink').addEventListener('click',()=>mail('Your hair treatment tracker','Open this link every day and tick each item:\n'+URL0()+'\n\nTip: open it in Chrome, then menu ⋮ > Add to Home screen.\nIn the tracker, tap the reminder buttons once so your phone reminds you.'));
+
+/* backup */
+$('bkCopy').addEventListener('click',async()=>{
+  const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ht'))o[k]=localStorage.getItem(k)}}catch(e){}
+  const code=btoa(unescape(encodeURIComponent(JSON.stringify(o))));$('bk').value=code;
+  try{await navigator.clipboard.writeText(code);$('bkMsg').textContent='Copied. Paste it into your notes or email it to yourself.'}catch(e){$('bkMsg').textContent='Select the code above and copy it.'}
+});
+$('bkLoad').addEventListener('click',()=>{
+  try{const o=JSON.parse(decodeURIComponent(escape(atob($('bk').value.trim()))));let n=0;for(const k in o)if(k.startsWith('ht')){localStorage.setItem(k,o[k]);n++}
+    set=get('ht:set',set);$('bkMsg').textContent='Restored '+n+' saved entries.';all()}catch(e){$('bkMsg').textContent='That code did not work. Copy the whole code and try again.'}
+});
+
+/* events */
+function setStart(v){if(!P(v))return;set.start=v;put('ht:set',set);$('startEdit').value=v;drawRem();all()}
+$('startSave').addEventListener('click',()=>setStart($('startIn').value));
+$('startEdit').addEventListener('change',()=>setStart($('startEdit').value));
+$('startIn').value=K(today);$('startEdit').value=set.start;
+$('week').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){sel=P(b.dataset.d);drawDay()}});
+$('cal').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){sel=P(b.dataset.d);drawDay();$('dayTitle').scrollIntoView({behavior:'smooth'})}});
+$('list').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;const k='ht:'+K(sel),c=get(k,{});if(e.target.checked)c[id]=1;else delete c[id];put(k,c);all()});
+$('water').addEventListener('click',e=>{const g=e.target.closest('.gl');if(!g)return;const k='htw:'+K(sel),n=+g.dataset.g;put(k,get(k,0)===n?n-1:n);drawDay()});
+$('prev').addEventListener('click',()=>{sel=add(sel,-7);drawDay()});
+$('next').addEventListener('click',()=>{sel=add(sel,7);drawDay()});
+$('todayBtn').addEventListener('click',()=>{sel=today;drawDay()});
+function all(){drawHead();drawAlerts();drawDay();drawCal()}
+drawRem();all();
+}
+</script>
+</body>
+</html>
