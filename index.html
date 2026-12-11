@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#3b2316">
 <title>Hair treatment</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -83,6 +86,7 @@ footer{padding:24px 0 40px}
     <div class="row"><input type="date" id="startIn" aria-label="First session date"><button class="main" id="startSave">Start tracking</button></div>
   </div>
 
+  <div id="instTop" class="alert or" hidden>Install this as an app on your phone so it's one tap away. <button class="main" id="instTopBtn">Install app</button></div>
   <div id="alerts"></div>
 
   <h2 id="dayTitle">Today</h2>
@@ -118,12 +122,14 @@ footer{padding:24px 0 40px}
     <p class="note">Opens your mail app with the message ready. Nothing is sent until you press Send there.</p>
   </div>
   <div class="card">
-    <h3>Put it on the home screen</h3>
+    <h3>Install as an app</h3>
+    <p id="instState" style="margin:0 0 8px">Installs like a normal app: its own icon, opens full screen, works without internet.</p>
+    <button class="main" id="instBtn" hidden>Install app</button>
     <ul>
-      <li>Android (Chrome): ⋮ menu → <b>Add to Home screen</b>.</li>
+      <li>Android (Chrome): ⋮ menu → <b>Install app</b> (or <b>Add to Home screen</b> → <b>Install</b>).</li>
       <li>iPhone (Safari): Share → <b>Add to Home Screen</b>.</li>
     </ul>
-    <p class="note">Ticks are saved on this phone, in this browser. Always open the tracker from the same link or icon.</p>
+    <p class="note">Ticks are saved on this phone. The app and the Chrome link share the same ticks. Don't use Chrome's "Clear browsing data" with "Cookies and site data" ticked, or the ticks are erased; keep a backup code.</p>
   </div>
   <details class="card">
     <summary><b>Backup, restore and settings</b></summary>
@@ -375,6 +381,17 @@ $('next').addEventListener('click',()=>{sel=add(sel,7);drawDay()});
 $('todayBtn').addEventListener('click',()=>{sel=today;drawDay()});
 function all(){drawHead();drawAlerts();drawDay();drawCal()}
 drawRem();all();
+
+/* app install + offline + keep data safe */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone)$('instState').textContent='Installed. You are using the app.';
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('instBtn').hidden=false;$('instTop').hidden=false});
+async function install(){if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('instBtn').hidden=true;$('instTop').hidden=true}
+$('instBtn').addEventListener('click',install);$('instTopBtn').addEventListener('click',install);
+addEventListener('appinstalled',()=>{$('instTop').hidden=true;$('instBtn').hidden=true;$('instState').textContent='Installed. Open "Hair care" from the home screen.'});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 }
 </script>
 </body>
