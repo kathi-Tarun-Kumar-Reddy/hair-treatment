@@ -1,5 +1,5 @@
 // Offline support: serve the saved copy instantly, refresh it in the background.
-const CACHE = 'hair-treatment-v1';
+const CACHE = 'hair-treatment-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -26,6 +26,6 @@ self.addEventListener('fetch', e => {
       if (res && (res.ok || res.type === 'opaque')) cache.put(key, res.clone());
       return res;
     }).catch(() => hit);
-    return hit || fresh;
+    return req.mode === 'navigate' ? fresh.then(r => r || hit) : (hit || fresh);
   }));
 });

@@ -46,6 +46,8 @@ table{width:100%;border-collapse:collapse}
 td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 td.c{width:34px}td.t{width:4.2em;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 input[type=checkbox]{width:24px;height:24px;accent-color:var(--gr);margin:0}
+tr.cat th{text-align:left;font-size:16px;background:var(--brown);color:#fff;padding:7px 10px;border-radius:8px}
+tr.cat:not(:first-child) th{border-top:10px solid var(--bg)}
 tr.done td:last-child{color:#999;text-decoration:line-through}
 .tag{font-size:13px;padding:1px 8px;border-radius:10px;color:#fff;margin-right:4px;font-weight:600;white-space:nowrap}
 .f{background:var(--gr)}.s{background:var(--or)}.h{background:var(--sc)}.d{background:var(--bl)}.p{background:#777}
@@ -86,7 +88,7 @@ footer{padding:24px 0 40px}
     <div class="row"><input type="date" id="startIn" aria-label="First session date"><button class="main" id="startSave">Start tracking</button></div>
   </div>
 
-  <div id="instTop" class="alert or" hidden>Install this as an app on your phone so it's one tap away. <button class="main" id="instTopBtn">Install app</button></div>
+  <div id="instTop" class="alert or">Install this as an app so it's one tap away. <button class="main" id="instTopBtn">Install app</button><div id="instHelp" hidden style="font-weight:400;margin-top:8px"></div></div>
   <div id="alerts"></div>
 
   <h2 id="dayTitle">Today</h2>
@@ -124,7 +126,7 @@ footer{padding:24px 0 40px}
   <div class="card">
     <h3>Install as an app</h3>
     <p id="instState" style="margin:0 0 8px">Installs like a normal app: its own icon, opens full screen, works without internet.</p>
-    <button class="main" id="instBtn" hidden>Install app</button>
+    <button class="main" id="instBtn">Install app</button>
     <ul>
       <li>Android (Chrome): ⋮ menu → <b>Install app</b> (or <b>Add to Home screen</b> → <b>Install</b>).</li>
       <li>iPhone (Safari): Share → <b>Add to Home Screen</b>.</li>
@@ -143,7 +145,6 @@ footer{padding:24px 0 40px}
   <h2>Diet rules</h2>
   <div class="grid2">
     <div class="card"><h3>Do</h3><ul>
-      <li>Green tea 2–3 times a day, no milk or sugar</li>
       <li>Protein in every meal: egg, curd, dal, soya, chicken, fish</li>
       <li>Sprouted moong, kabuli chana, mushrooms, salads</li>
       <li>Spinach, French beans, red cabbage</li>
@@ -219,14 +220,12 @@ function plan(d){
   if(w===6)a('11:00','f','mid','Fresh musambi or orange juice');
   else if(w===0)a('11:00','f','mid','Pineapple, cut fresh');
   else a('10:30','f','mid','Citrus: '+CITRUS[w]);
-  a(we?'11:30':'11:00','d','gt1','Green tea','No milk, no sugar');
   if(w===3)a('12:45','s','d3','Vitamin D3 liquid','Weekly, before lunch',true);
   if(w===6)a('13:30','f','lunch','Cook: chicken 200 g (skinless) + spinach dal + 2 chapati + 1 cup curd','2–3 tsp oil for the whole day');
   else if(w===0)a('13:30','f','lunch','Cook: fish 200 g + beans or red cabbage fry + rice + 1 cup curd');
   else a('13:00','f','lunch','PG lunch + 1 cup curd + 1 boiled egg','More dal, less rice. Add cucumber.');
   a(we?'14:00':'13:30','s','b12','Vitamin B12 tablet','After lunch',true);
   if(w===2||w===4||w===6)a('16:00','d','coco','Tender coconut water','Tue, Thu, Sat');
-  a(we?'16:30':'15:30','d','gt2','Green tea','No milk, no sugar');
   a('17:30','f','eve',SNACK[w]);
   if(w===6)a('18:30','p','shop','Weekly shopping','Fruits, curd, eggs, milk, oats, roasted chana, moong, green tea');
   if(w===6)a('20:00','f','din','Soya chunk curry or mushroom + 2 chapati');
@@ -297,7 +296,11 @@ function drawDay(){
   $('dayTitle').textContent=(K(sel)===K(today)?'Today, ':'')+FULL[sel.getDay()]+' '+fmt(sel)+(we?' · cooking day':' · easy food day');
   $('hair').innerHTML='<b>Hair today:</b> '+(h.mode==='session'?'clinic session, no lotion.':h.mode==='plain'?'plain water wash only (day '+h.n+' of 3).':h.c%2?'Invacare shampoo in the morning, then <b>day care lotion</b>.':'no wash. <b>Night care lotion</b> before bed.');
   const LB={f:'Food',s:'Tablet',h:'Hair',d:'Drink',p:'Prep'};
-  $('list').innerHTML=L.map(i=>`<tr class="${c[i.id]?'done':''}"><td class="c"><input type="checkbox" data-id="${i.id}" aria-label="${i.what}"${c[i.id]?' checked':''}></td><td class="t">${i.t}</td><td><span class="tag ${i.c}">${LB[i.c]}</span>${i.what}${i.must?'<span class="must">Must</span>':''}${i.note?'<small>'+i.note+'</small>':''}</td></tr>`).join('');
+  const mins=t=>{const m=/^(\d+):(\d+)$/.exec(t);return m?m[1]*60+ +m[2]:0};
+  const CAT=[[600,'Morning'],[720,'Mid-morning'],[960,'Afternoon'],[1140,'Evening'],[1e9,'Night']];
+  const catOf=t=>CAT.find(x=>mins(t)<x[0])[1];
+  let last='';
+  $('list').innerHTML=[...L].sort((a,b)=>mins(a.t)-mins(b.t)).map(i=>{const cat=catOf(i.t),head=cat!==last?'<tr class="cat"><th colspan="3">'+cat+'</th></tr>':'';last=cat;return head+`<tr class="${c[i.id]?'done':''}"><td class="c"><input type="checkbox" data-id="${i.id}" aria-label="${i.what}"${c[i.id]?' checked':''}></td><td class="t">${i.t}</td><td><span class="tag ${i.c}">${LB[i.c]}</span>${i.what}${i.must?'<span class="must">Must</span>':''}${i.note?'<small>'+i.note+'</small>':''}</td></tr>`}).join('');
   const wn=get('htw:'+K(sel),0);$('wN').textContent=wn;
   $('water').innerHTML=Array.from({length:12},(_,i)=>`<button class="gl${i<wn?' on':''}" data-g="${i+1}" aria-label="Glass ${i+1}"></button>`).join('');
 }
@@ -386,8 +389,18 @@ drawRem();all();
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(standalone)$('instState').textContent='Installed. You are using the app.';
 let deferred=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('instBtn').hidden=false;$('instTop').hidden=false});
-async function install(){if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('instBtn').hidden=true;$('instTop').hidden=true}
+if(standalone){$('instTop').hidden=true;$('instBtn').hidden=true}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+function help(){
+  const ua=navigator.userAgent,h=$('instHelp');let t;
+  if(/iPhone|iPad/.test(ua))t='On iPhone: open this link in Safari, tap Share, then <b>Add to Home Screen</b>.';
+  else if(/Android/.test(ua)&&/Chrome/.test(ua)&&!/OPR|SamsungBrowser|Firefox/.test(ua))t='Tap the <b>⋮</b> menu at the top right, then <b>Install app</b> (or <b>Add to Home screen</b> → <b>Install</b>). If you don\'t see it, reload the page once and try again.';
+  else if(/Android/.test(ua))t='Open this link in <b>Chrome</b> for the full app: copy the link, paste it into Chrome, then tap ⋮ → <b>Install app</b>.';
+  else if(/OPR|Firefox/.test(ua))t='This browser can\'t install apps. Open the link in <b>Chrome</b> or <b>Edge</b> and click the install icon at the right end of the address bar. The app is really meant for the phone: open the link in Chrome on Android.';
+  else t='Click the install icon at the right end of the address bar, or menu ⋮ → <b>Cast, save and share</b> → <b>Install page as app</b>. The app is really meant for the phone: open the link in Chrome on Android.';
+  h.innerHTML=t;h.hidden=false;$('instTop').scrollIntoView({behavior:'smooth',block:'center'});
+}
+async function install(){if(!deferred){help();return}deferred.prompt();const r=await deferred.userChoice.catch(()=>({}));deferred=null;if(r.outcome!=='accepted')help()}
 $('instBtn').addEventListener('click',install);$('instTopBtn').addEventListener('click',install);
 addEventListener('appinstalled',()=>{$('instTop').hidden=true;$('instBtn').hidden=true;$('instState').textContent='Installed. Open "Hair care" from the home screen.'});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
